@@ -34,7 +34,7 @@
 //     price:1899
 // }];
 
-import {cart} from '../data/cart.js';
+import {cart,addToCart} from '../data/cart.js';
 import { product } from '../data/products.js';
 
 let productHTML = '';
@@ -93,31 +93,21 @@ product.forEach((product) => {
 
 document.querySelector('.js-products-grid').innerHTML = productHTML
 
+function updateCartQuantity(){
+         let totalQuantity=0;
+        
+        cart.forEach((cartItem)=>{
+            totalQuantity+=cartItem.quantity;
+        });
+        document.querySelector('.js-cart-quantity').innerHTML = totalQuantity;
+}
 
 document.querySelectorAll('.js-add-to-cart-button').forEach((button) => {
     button.addEventListener('click', () => {
         const productId = button.dataset.productId;
 
-        let matchingitem;
-        cart.forEach((item) => {
-            if (item.productId === productId) {
-                matchingitem = item;
-            }
-        });
-
-        if (matchingitem) {
-            matchingitem.quantity++;
-        } else {
-            cart.push({
-                productId: productId,
-                quantity: 1
-            });
-        }
-         
-        let totalQuantity=0;
-        cart.forEach((item)=>{
-            totalQuantity+=item.quantity;
-        });
-        document.querySelector('.js-cart-quantity').innerHTML = totalQuantity;
+        addToCart(productId);
+        updateCartQuantity();
+       
     })
 })
