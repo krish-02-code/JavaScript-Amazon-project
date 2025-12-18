@@ -13,9 +13,13 @@ export function addToCart(productId){
                 matchingitem = cartItem;
             }
         });
+        
+        const productQuantitySelector = document.querySelector(`.js-quantity-selector-${productId}`);
+        
+        const quantityQ = Number(productQuantitySelector.value);
 
         if (matchingitem) {
-            matchingitem.quantity++;
+            matchingitem.quantity+=quantityQ;
         } else {
             cart.push({
                 productId: productId,

@@ -22,13 +22,13 @@ cart.forEach((cartItem)=>{
 
             <div class="cart-item-details-grid">
               <img class="product-image" src="${matchingProduct.image}">
-              
+
               <div class="cart-item-details">
                 <div class="product-name">
                   ${matchingProduct.name}
                 </div>
                 <div class="product-price">
-                  ${matchingProduct.priceCents/100}
+                  $${(matchingProduct.priceCents/100).toFixed(2)}
                 </div>
                 <div class="product-quantity">
                   <span>

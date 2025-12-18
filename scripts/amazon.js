@@ -63,7 +63,7 @@ product.forEach((product) => {
           </div>
 
           <div class="product-quantity-container">
-            <select>
+            <select class = "js-quantity-selector-${product.id}">
               <option selected value="1">1</option>
               <option value="2">2</option>
               <option value="3">3</option>
@@ -79,19 +79,21 @@ product.forEach((product) => {
 
           <div class="product-spacer"></div>
 
-          <div class="added-to-cart">
+          <div class="added-to-cart ">
             <img src="images/icons/checkmark.png">
             Added
           </div>
 
-          <button class="add-to-cart-button button-primary js-add-to-cart-button" data-product-id ="${product.id}">
+          <button class="add-to-cart-button button-primary js-add-to-cart-button" data-product-id = "${product.id}">
             Add to Cart
           </button>
         </div>`;
 
 });
 
+
 document.querySelector('.js-products-grid').innerHTML = productHTML
+
 
 function updateCartQuantity(){
          let totalQuantity=0;
@@ -99,8 +101,10 @@ function updateCartQuantity(){
         cart.forEach((cartItem)=>{
             totalQuantity+=cartItem.quantity;
         });
+
         document.querySelector('.js-cart-quantity').innerHTML = totalQuantity;
 }
+
 
 document.querySelectorAll('.js-add-to-cart-button').forEach((button) => {
     button.addEventListener('click', () => {
@@ -109,5 +113,7 @@ document.querySelectorAll('.js-add-to-cart-button').forEach((button) => {
         addToCart(productId);
         updateCartQuantity();
        
+
+        
     })
 })
