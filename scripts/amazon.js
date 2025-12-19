@@ -37,6 +37,7 @@
 import {cart,addToCart} from '../data/cart.js';
 import { product } from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
+import { calculateCartQuantity } from './utils/updatecartQuantity.js';
 
 let productHTML = '';
 
@@ -97,11 +98,7 @@ document.querySelector('.js-products-grid').innerHTML = productHTML
 
 
 function updateCartQuantity(){
-         let totalQuantity=0;
-        
-        cart.forEach((cartItem)=>{
-            totalQuantity+=cartItem.quantity;
-        });
+         let totalQuantity = calculateCartQuantity(cart);
 
         document.querySelector('.js-cart-quantity').innerHTML = totalQuantity;
 }

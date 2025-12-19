@@ -1,7 +1,7 @@
 import {cart,deleteFromCart} from '../data/cart.js'
 import { product } from '../data/products.js';
-import { formatCurrency } from './utils/money.js';
-
+import { formatCurrency, } from './utils/money.js';
+import { calculateCartQuantity } from './utils/updatecartQuantity.js';                             
 
 let cartSummaryHTML='';
 
@@ -95,6 +95,26 @@ cart.forEach((cartItem)=>{
 
 document.querySelector('.order-summary').innerHTML = cartSummaryHTML;
 
+
+function updateCartQuantity(){
+        let totalQuantity = calculateCartQuantity(cart);
+
+        const check = document.querySelector('.js-checkout'); 
+        
+        check.innerHTML = '';
+        check.innerHTML = `${totalQuantity} items`
+         
+
+        const cartQ = document.querySelector('.js-cart-quantity');
+
+        if(cartQ){
+          cartQ.innerHTML = totalQuantity;
+        }
+}
+
+updateCartQuantity();
+
+
 document.querySelectorAll('.delete-quantity-link').forEach((link)=>{
     link.addEventListener('click',()=>{
         const productId = link.dataset.productId;
@@ -103,9 +123,9 @@ document.querySelectorAll('.delete-quantity-link').forEach((link)=>{
        const container = document.querySelector(`.js-cart-items-container-${productId}`);
     
        container.remove();
+
+       updateCartQuantity();
     });
-
-
 })
 
 
