@@ -5,6 +5,8 @@ import { calculateCartQuantity } from './utils/updatecartQuantity.js';
 
 let cartSummaryHTML='';
  let matchingProduct;
+     updateCartQuantity();
+
 cart.forEach((cartItem)=>{
     const productId = cartItem.productId;
     
@@ -31,7 +33,7 @@ cart.forEach((cartItem)=>{
                 </div>
                 <div class="product-quantity">
                   <span class="js-display-Quantity-x">
-                    Quantity: <span class="quantity-label">${cartItem.quantity}</span>
+                    Quantity: <span class="quantity-label js-quantity-label-${matchingProduct.id}">${cartItem.quantity}</span>
                   </span>
                   <span class="update-quantity-link link-primary " data-product-update-id="${matchingProduct.id}">
                   Update
@@ -146,7 +148,13 @@ document.querySelectorAll('.save-qauntity-link').forEach((Save)=>{
     const productId = matchingProduct.id; 
 
     const val = Number(document.querySelector('.quantity-input').value);
+
     updateQuantity(productId,val);
+
+    const cartLabel = document.querySelector(`js-quantity-label-${matchingProduct.id}`);
+    cart.innerHTML = val;
+
+    updateCartQuantity();
   })
-})
+});
 
