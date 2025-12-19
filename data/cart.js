@@ -43,3 +43,13 @@ export function addToCart(productId){
 
  savetostorage();
 };
+
+
+export function updateQuantity(productId,productNewQuantity){
+cart.forEach((cart)=>{
+    if(cart.productId === productId){
+        cart.quantity = productNewQuantity;
+    }
+    savetostorage();
+})
+};
