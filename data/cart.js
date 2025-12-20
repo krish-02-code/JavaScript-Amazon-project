@@ -42,8 +42,7 @@ export function addToCart(productId){
         newCart.push(cartItem);
     }
  })
- cart = newCart;
-
+ cart = newCart ;
  savetostorage();
 };
 

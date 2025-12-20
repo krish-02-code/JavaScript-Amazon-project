@@ -5,12 +5,13 @@ import { calculateCartQuantity } from '../utils/updatecartQuantity.js';
 import { hello } from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js'
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import { deliveryOptions,getDeliveryOption } from '../../data/deliveryOption.js'
+import { renderPaymentSummary } from './paymentSummary.js';
 
-hello();
-const today = dayjs();
+// hello();
+// const today = dayjs();
 
-const deliverydate = today.add(7, 'days');
-console.log(deliverydate.format('dddd,MMMM D'));
+// const deliverydate = today.add(7, 'days');
+// console.log(deliverydate.format('dddd,MMMM D'));
 
 export function renderOrderSummary() {
 
@@ -146,6 +147,7 @@ export function renderOrderSummary() {
       const container = document.querySelector(`.js-cart-items-container-${productId}`);
 
       container.remove();
+      renderPaymentSummary();
       updateCartQuantity();
     });
   })
@@ -165,16 +167,17 @@ export function renderOrderSummary() {
     Save.addEventListener('click', () => {
       const cls = document.querySelector('.cart-item-container')
       cls.classList.remove('is-editing-quantity');
-      const productId = matchingProduct.id;
+      const productId = match.id;
 
       const val = Number(document.querySelector('.quantity-input').value);
 
       updateQuantity(productId, val);
 
-      const cartLabel = document.querySelector(`js-quantity-label-${matchingProduct.id}`);
+      const cartLabel = document.querySelector(`js-quantity-label-${match.id}`);
       cart.innerHTML = val;
 
       updateCartQuantity();
+      renderPaymentSummary();
     })
   });
 
@@ -185,7 +188,8 @@ export function renderOrderSummary() {
 
       updateDeliveryOption(productId, deliveryOptionId);
       renderOrderSummary();
-    })
+      renderPaymentSummary();
+    });
   })
 
 }
