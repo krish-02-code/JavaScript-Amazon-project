@@ -1,10 +1,10 @@
-import { cart, deleteFromCart, updateQuantity, updateDeliveryOption } from '../../data/cart.js'
-import { product } from '../../data/products.js';
+import { cart, deleteFromCart, updateQuantity, updateDeliveryOption} from '../../data/cart.js'
+import { product,getProduct } from '../../data/products.js';
 import { formatCurrency, } from '../utils/money.js';
 import { calculateCartQuantity } from '../utils/updatecartQuantity.js';
 import { hello } from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js'
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
-import { deliveryOptions } from '../../data/deliveryOption.js'
+import { deliveryOptions,getDeliveryOption } from '../../data/deliveryOption.js'
 
 hello();
 const today = dayjs();
@@ -15,26 +15,19 @@ console.log(deliverydate.format('dddd,MMMM D'));
 export function renderOrderSummary() {
 
   let cartSummaryHTML = '';
-  let matchingProduct;
+  let match;
+  
   updateCartQuantity();
 
   cart.forEach((cartItem) => {
     const productId = cartItem.productId;
 
-    product.forEach((product) => {
-      if (product.id === productId) {
-        matchingProduct = product;
-      }
-    });
+    let matchingProduct = getProduct(productId);
+
+    match = matchingProduct;
     const deliveryOptionId = cartItem.deliveryOptionsId;
 
-    let deliveryOption;
-
-    deliveryOptions.forEach((option) => {
-      if (option.id === deliveryOptionId) {
-        deliveryOption = option;
-      }
-    })
+    const deliveryOption = getDeliveryOption(deliveryOptionId);
 
     const today = dayjs();
 
