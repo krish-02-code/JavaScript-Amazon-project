@@ -12,7 +12,7 @@ function savetostorage(){
     localStorage.setItem('cart',JSON.stringify(cart));
 }
 export function addToCart(productId){
-  let matchingitem;
+      let matchingitem;
         cart.forEach((cartItem) => {
             if (cartItem.productId === productId) {
                 matchingitem = cartItem;
@@ -56,3 +56,18 @@ cart.forEach((cart)=>{
     savetostorage();
 })
 };
+
+
+export function updateDeliveryOption(productId,deliveryOptionId){
+
+        let matchingitem;
+        cart.forEach((cartItem) => {
+            if (cartItem.productId === productId) {
+                matchingitem = cartItem;
+            }
+        });
+
+        matchingitem.deliveryOptionsId = deliveryOptionId;
+
+        savetostorage();
+} 
