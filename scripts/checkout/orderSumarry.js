@@ -7,8 +7,15 @@ import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import { deliveryOptions,getDeliveryOption } from '../../data/deliveryOption.js'
 import { renderPaymentSummary } from './paymentSummary.js';
 
-// hello();
-// const today = dayjs();
+// // hello();
+// const day1 = dayjs();
+// console.log(day1.add(1,'month').format('<MMMM><MM>'));
+// console.log(day1.subtract(1,'month').format('dddd,MMMM D'));
+
+// function isWeekend(day1){
+
+// }
+
 
 // const deliverydate = today.add(7, 'days');
 // console.log(deliverydate.format('dddd,MMMM D'));
@@ -146,7 +153,9 @@ export function renderOrderSummary() {
 
       const container = document.querySelector(`.js-cart-items-container-${productId}`);
 
-      container.remove();
+      // container.remove();
+
+      renderOrderSummary();
       renderPaymentSummary();
       updateCartQuantity();
     });
@@ -191,5 +200,4 @@ export function renderOrderSummary() {
       renderPaymentSummary();
     });
   })
-
 }
