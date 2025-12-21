@@ -3,6 +3,7 @@ import { cart } from '../../data/cart.js'
 import { getProduct, product } from '../../data/products.js';
 import { getDeliveryOption } from '../../data/deliveryOption.js';
 import {formatCurrency} from '../utils/money.js';
+import { calculateCartQuantity } from '../utils/updatecartQuantity.js';
 
 export function renderPaymentSummary() {
     let totalPrice = 0;
@@ -21,14 +22,15 @@ export function renderPaymentSummary() {
 
     const totalCents = totalBeforeTaxCents + tax;
 
-
+    const cartQuantity = calculateCartQuantity(cart);
+    console.log(cartQuantity);
     const payMentSummaryHTML = `
          <div class="payment-summary-title">
             Order Summary
           </div>
 
           <div class="payment-summary-row">
-            <div>Items (3):</div>
+            <div>Items (${cartQuantity}):</div>
             <div class="payment-summary-money">$${formatCurrency(totalPrice)}</div>
           </div>
 

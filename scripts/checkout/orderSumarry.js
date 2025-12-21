@@ -6,6 +6,7 @@ import { hello } from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js'
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
 import { deliveryOptions,getDeliveryOption } from '../../data/deliveryOption.js'
 import { renderPaymentSummary } from './paymentSummary.js';
+import { renderCheckOuHeader } from './checkoutHeader.js';
 
 // // hello();
 // const day1 = dayjs();
@@ -25,7 +26,7 @@ export function renderOrderSummary() {
   let cartSummaryHTML = '';
   let match;
   
-  updateCartQuantity();
+  renderCheckOuHeader();
 
   cart.forEach((cartItem) => {
     const productId = cartItem.productId;
@@ -126,25 +127,25 @@ export function renderOrderSummary() {
   document.querySelector('.order-summary').innerHTML = cartSummaryHTML;
 
 
-  function updateCartQuantity() {
+  // function updateCartQuantity() {
 
-    let totalQuantity = calculateCartQuantity(cart);
+  //   let totalQuantity = calculateCartQuantity(cart);
 
-    const check = document.querySelector('.js-checkout');
+  //   const check = document.querySelector('.js-checkout');
 
-    check.innerHTML = '';
-    check.innerHTML = `${totalQuantity} items`
+  //   check.innerHTML = '';
+  //   check.innerHTML = `${totalQuantity} items`
 
 
-    const cartQ = document.querySelector('.js-cart-quantity');
+  //   const cartQ = document.querySelector('.js-cart-quantity');
 
-    if (cartQ) {
-      cartQ.innerHTML = totalQuantity;
-    }
-  }
+  //   if (cartQ) {
+  //     cartQ.innerHTML = totalQuantity;
+  //   }
+  // }
 
-  updateCartQuantity();
-
+  // updateCartQuantity();
+renderCheckOuHeader();
 
   document.querySelectorAll('.delete-quantity-link').forEach((link) => {
     link.addEventListener('click', () => {
@@ -157,7 +158,7 @@ export function renderOrderSummary() {
 
       renderOrderSummary();
       renderPaymentSummary();
-      updateCartQuantity();
+     renderCheckOuHeader();
     });
   })
 
@@ -185,7 +186,7 @@ export function renderOrderSummary() {
       const cartLabel = document.querySelector(`js-quantity-label-${match.id}`);
       cart.innerHTML = val;
 
-      updateCartQuantity();
+      renderCheckOuHeader();
       renderPaymentSummary();
     })
   });
