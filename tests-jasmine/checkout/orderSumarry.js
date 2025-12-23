@@ -28,6 +28,9 @@ describe('test suit : renderOrderSummary', () => {
         renderOrderSummary();
     })
 
+    afterEach(()=>{
+          document.querySelector('.js-test-container').innerHTML = ``;
+    })
 
     it('displays the cart', () => {
         expect(
@@ -42,7 +45,12 @@ describe('test suit : renderOrderSummary', () => {
             document.querySelector(`.js-product-quality-${productId2}`).innerText
         ).toContain('Quantity: 1');
 
-        document.querySelector('.js-test-container').innerHTML = ``;
+          expect(
+            document.querySelector(`.js-product-name-${productId1}`).innerText
+        ).toEqual('Black and Gray Athletic Cotton Socks - 6 Pairs');
+        expect(
+            document.querySelector(`.js-product-price-${productId1}`).innerText
+        ).toEqual('$10.90');
 
     });
     it('remove the product', () => {
@@ -55,9 +63,10 @@ describe('test suit : renderOrderSummary', () => {
         expect(document.querySelector(`js-cart-items-container-${productId1}`)).toEqual(null);
         expect(document.querySelector(`js-cart-items-container-${productId2}`)).not.toEqual(null);
 
-
+        
         expect(cart.length).toEqual(1);
         expect(cart[0].productId).toEqual(productId2);
-        document.querySelector('.js-test-container').innerHTML = ``;
-    })
+
+        })
+
 })
