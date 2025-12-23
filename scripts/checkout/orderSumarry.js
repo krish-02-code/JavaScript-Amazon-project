@@ -1,10 +1,10 @@
-import { cart, deleteFromCart, updateQuantity, updateDeliveryOption} from '../../data/cart.js'
-import { product,getProduct } from '../../data/products.js';
+import { cart, deleteFromCart, updateQuantity, updateDeliveryOption } from '../../data/cart.js'
+import { product, getProduct } from '../../data/products.js';
 import { formatCurrency, } from '../utils/money.js';
 import { calculateCartQuantity } from '../utils/updatecartQuantity.js';
 import { hello } from 'https://unpkg.com/supersimpledev@1.0.1/hello.esm.js'
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
-import { deliveryOptions,getDeliveryOption } from '../../data/deliveryOption.js'
+import { deliveryOptions, getDeliveryOption } from '../../data/deliveryOption.js'
 import { renderPaymentSummary } from './paymentSummary.js';
 import { renderCheckOuHeader } from './checkoutHeader.js';
 
@@ -22,10 +22,9 @@ import { renderCheckOuHeader } from './checkoutHeader.js';
 // console.log(deliverydate.format('dddd,MMMM D'));
 
 export function renderOrderSummary() {
-
   let cartSummaryHTML = '';
   let match;
-  
+
   renderCheckOuHeader();
 
   cart.forEach((cartItem) => {
@@ -45,7 +44,8 @@ export function renderOrderSummary() {
     const dateString = deliverydate.format('dddd,MMMM D');
 
 
-    cartSummaryHTML += `<div class="cart-item-container js-cart-items-container-${matchingProduct.id}">
+    cartSummaryHTML += `<div class="cart-item-container js-cart-item-container
+    js-cart-items-container-${matchingProduct.id}">
                   <div class="delivery-date">
                     Delivery date: ${dateString}
                   </div>
@@ -60,7 +60,7 @@ export function renderOrderSummary() {
                       <div class="product-price">
                         $${formatCurrency(matchingProduct.priceCents)}
                       </div>
-                      <div class="product-quantity">
+                      <div class="product-quantity js-product-quality-${matchingProduct.id}">
                         <span class="js-display-Quantity-x">
                           Quantity: <span class="quantity-label js-quantity-label-${matchingProduct.id}">${cartItem.quantity}</span>
                         </span>
@@ -69,7 +69,7 @@ export function renderOrderSummary() {
                         </span>
                         <input class="quantity-input">
                         <span class="save-qauntity-link link-primary"     >Save</span>
-                        <span class="delete-quantity-link link-primary" data-product-id="${matchingProduct.id}">
+                        <span class="delete-quantity-link link-primary js-delete-link-${matchingProduct.id}" data-product-id="${matchingProduct.id}">
                           Delete
                         </span>
                       </div>
@@ -99,7 +99,6 @@ export function renderOrderSummary() {
 
 
       const price = deliveryOption.priceCents === 0 ? 'FREE' : `$${formatCurrency(deliveryOption.priceCents)} -`;
-
       const isChecked = deliveryOption.id === cartItem.deliveryOptionsId;
       html += `
                       <div class="delivery-option js-delivery-option" 
@@ -145,7 +144,7 @@ export function renderOrderSummary() {
   // }
 
   // updateCartQuantity();
-renderCheckOuHeader();
+  renderCheckOuHeader();
 
   document.querySelectorAll('.delete-quantity-link').forEach((link) => {
     link.addEventListener('click', () => {
@@ -158,7 +157,7 @@ renderCheckOuHeader();
 
       renderOrderSummary();
       renderPaymentSummary();
-     renderCheckOuHeader();
+      renderCheckOuHeader();
     });
   })
 

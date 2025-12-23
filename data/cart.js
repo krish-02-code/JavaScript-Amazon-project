@@ -2,82 +2,83 @@ export let cart;
 
 loadFromStorage();
 
- export function loadFromStorage(){
- cart = JSON.parse(localStorage.getItem('cart'))  || [{
-    productId : 'e43638ce-6aa0-4b85-b27f-e1d07eb678c6',
-    quantity : 2,
-    deliveryOptionsId : '1'
-},{
-    productId : '15b6fc6f-327a-4ec4-896f-486349e85a3d',
-    quantity : 1,
-    deliveryOptionsId : '2'
-}] ;
+export function loadFromStorage() {
+    cart = JSON.parse(localStorage.getItem('cart')) || [{
+        productId: 'e43638ce-6aa0-4b85-b27f-e1d07eb678c6',
+        quantity: 2,
+        deliveryOptionsId: '1'
+    }, {
+        productId: '15b6fc6f-327a-4ec4-896f-486349e85a3d',
+        quantity: 1,
+        deliveryOptionsId: '2'
+    }];
+
 }
 
 
-function savetostorage(){
-    localStorage.setItem('cart',JSON.stringify(cart));
+function savetostorage() {
+    localStorage.setItem('cart', JSON.stringify(cart));
 }
 export function addToCart(productId){
-      let matchingitem;
+    let matchingitem;
 
-        cart.forEach((cartItem) => {
-            if (cartItem.productId === productId) {
-                matchingitem = cartItem;
-            }
-        });
-        
-        const productQuantitySelector = document.querySelector(`.js-quantity-selector-${productId}`);
-        
-        let quantityQ=0;
-        if(productQuantitySelector){
-         quantityQ = Number(productQuantitySelector.value) ;
+    cart.forEach((cartItem) => {
+        if (cartItem.productId === productId) {
+            matchingitem = cartItem;
         }
+    });
 
-        if (matchingitem) {
-            matchingitem.quantity+=quantityQ;
-        } else {
-            cart.push({
-                productId: productId,
-                quantity: 1,
-                deliveryOptionsId : '1'
-            });
-        }
-        savetostorage();
-}
+    const productQuantitySelector = document.querySelector(`.js-quantity-selector-${productId}`);
 
- export function deleteFromCart(productId){
- const newCart = [];
- cart.forEach((cartItem)=>{
-    if(cartItem.productId != productId){
-        newCart.push(cartItem);
+    let quantityQ = 0;
+    if (productQuantitySelector) {
+        quantityQ = Number(productQuantitySelector.value);
     }
- })
- cart = newCart ;
- savetostorage();
-};
 
-
-export function updateQuantity(productId,productNewQuantity){
-cart.forEach((cart)=>{
-    if(cart.productId === productId){
-        cart.quantity = productNewQuantity;
+    if (matchingitem) {
+        matchingitem.quantity += quantityQ;
+    } else {
+        cart.push({
+            productId: productId,
+            quantity: 1,
+            deliveryOptionsId: '1'
+        });
     }
     savetostorage();
-})
+}
+
+export function deleteFromCart(productId) {
+    const newCart = [];
+    cart.forEach((cartItem) => {
+        if (cartItem.productId != productId) {
+            newCart.push(cartItem);
+        }
+    })
+    cart = newCart;
+    savetostorage();
 };
 
 
-export function updateDeliveryOption(productId,deliveryOptionId){
-
-        let matchingitem;
-        cart.forEach((cartItem) => {
-            if (cartItem.productId === productId) {
-                matchingitem = cartItem;
-            }
-        });
-
-        matchingitem.deliveryOptionsId = deliveryOptionId;
-
+export function updateQuantity(productId, productNewQuantity) {
+    cart.forEach((cart) => {
+        if (cart.productId === productId) {
+            cart.quantity = productNewQuantity;
+        }
         savetostorage();
+    })
+};
+
+
+export function updateDeliveryOption(productId, deliveryOptionId) {
+
+    let matchingitem;
+    cart.forEach((cartItem) => {
+        if (cartItem.productId === productId) {
+            matchingitem = cartItem;
+        }
+    });
+
+    matchingitem.deliveryOptionsId = deliveryOptionId;
+
+    savetostorage();
 } 
