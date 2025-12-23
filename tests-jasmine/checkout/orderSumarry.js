@@ -2,16 +2,16 @@ import { renderOrderSummary } from "../../scripts/checkout/orderSumarry.js";
 import { loadFromStorage, cart } from "../../data/cart.js";
 
 describe('test suit : renderOrderSummary', () => {
-     const productId1 = 'e43638ce-6aa0-4b85-b27f-e1d07eb678c6';
-        const productId2 = '15b6fc6f-327a-4ec4-896f-486349e85a3d';
+    const productId1 = 'e43638ce-6aa0-4b85-b27f-e1d07eb678c6';
+    const productId2 = '15b6fc6f-327a-4ec4-896f-486349e85a3d';
     beforeEach(() => {
-      spyOn(localStorage, 'setItem');
+        spyOn(localStorage, 'setItem');
         document.querySelector('.js-test-container').innerHTML = `
         <div class="order-summary js-order-summary">
         </div>
         <div class="js-payment-summary"></div>
         `;
-    
+
         spyOn(localStorage, 'getItem').and.callFake(() => {
             return JSON.stringify([{
                 productId: productId1,
@@ -28,8 +28,8 @@ describe('test suit : renderOrderSummary', () => {
         renderOrderSummary();
     })
 
-    afterEach(()=>{
-          document.querySelector('.js-test-container').innerHTML = ``;
+    afterEach(() => {
+        document.querySelector('.js-test-container').innerHTML = ``;
     })
 
     it('displays the cart', () => {
@@ -45,7 +45,7 @@ describe('test suit : renderOrderSummary', () => {
             document.querySelector(`.js-product-quality-${productId2}`).innerText
         ).toContain('Quantity: 1');
 
-          expect(
+        expect(
             document.querySelector(`.js-product-name-${productId1}`).innerText
         ).toEqual('Black and Gray Athletic Cotton Socks - 6 Pairs');
         expect(
@@ -63,10 +63,26 @@ describe('test suit : renderOrderSummary', () => {
         expect(document.querySelector(`js-cart-items-container-${productId1}`)).toEqual(null);
         expect(document.querySelector(`js-cart-items-container-${productId2}`)).not.toEqual(null);
 
-        
+
         expect(cart.length).toEqual(1);
         expect(cart[0].productId).toEqual(productId2);
+    })
 
-        })
+    it('updating the delivery option', () => {
+        document.querySelector(`.js-delivery-option-${productId1}-3`).click();
 
+        expect(
+            document.querySelector(`.js-delivery-option-input-${productId1}-3`).checked
+        ).toEqual(true);
+        expect(cart.length).toEqual(2);
+        expect(cart[0].productId).toEqual(productId1);
+        expect(cart[0].deliveryOptionsId).toEqual('3');
+        expect(
+            document.querySelector('.js-payment-summary-shipping').innerText
+        ).toEqual('$14.98');
+
+        expect(
+            document.querySelector('.js-payment-sumarry-total').innerText
+        ).toEqual('63.50');
+    })
 })
