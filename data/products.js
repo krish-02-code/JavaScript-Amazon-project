@@ -51,6 +51,30 @@ class Clothing extends Product {
   }
 }
 
+// const date = new Date();
+// console.log(date);
+// console.log(date.toLocaleTimeString());
+
+// const obj2 = {
+//    a:2,
+//    b:this.a
+// }
+
+// function thislog(){
+//   console.log(this);
+// }
+// thislog();
+// thislog.call('hello');
+
+// this
+// const obj3 = {
+//   method:()=>{
+//     console.log(this);
+//   }
+// }
+// obj3.method()
+
+
 export const product = [
   {
     id: "e43638ce-6aa0-4b85-b27f-e1d07eb678c6",
