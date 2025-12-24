@@ -126,4 +126,34 @@ describe('test suite : updateDeliveryOption ',()=>{
       deliveryOptionsId: '3'
     }]));
     })
+
+     it('does noting if product does not exist',()=>{
+        spyOn(localStorage,'getItem').and.callFake(()=>{
+            return JSON.stringify([{
+                productId :  'e43638ce-6aa0-4b85-b27f-e1d07eb678c6',
+                 quantity: 1,
+                 deliveryOptionsId: '1'
+            }])
+        })
+
+        updateDeliveryOption('does-not-exists','3');
+        expect(cart.length).toEqual(1);
+        expect(cart[0].productId).toEqual('e43638ce-6aa0-4b85-b27f-e1d07eb678c6');
+        expect(localStorage.setItem).toHaveBeenCalledTimes(0);
+    })
+
+    it('does noting if delivery option does not exist',()=>{
+        spyOn(localStorage,'getItem').and.callFake(()=>{
+            return JSON.stringify([{
+                productId :  'e43638ce-6aa0-4b85-b27f-e1d07eb678c6',
+                 quantity: 1,
+                 deliveryOptionsId: '1'
+            }])
+        })
+
+        updateDeliveryOption('e43638ce-6aa0-4b85-b27f-e1d07eb678c6','7');
+        expect(cart.length).toEqual(1);
+        expect(cart[0].productId).toEqual('e43638ce-6aa0-4b85-b27f-e1d07eb678c6');
+        expect(localStorage.setItem).toHaveBeenCalledTimes(0);
+    })
 })

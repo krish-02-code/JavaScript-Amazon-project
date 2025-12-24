@@ -70,6 +70,7 @@ export function updateQuantity(productId, productNewQuantity) {
 
 
 export function updateDeliveryOption(productId, deliveryOptionId) {
+    if(deliveryOptionId<0 || deliveryOptionId>3)return;
 
     let matchingitem;
     cart.forEach((cartItem) => {
@@ -77,6 +78,8 @@ export function updateDeliveryOption(productId, deliveryOptionId) {
             matchingitem = cartItem;
         }
     });
+    
+    if(!matchingitem)return;
 
     matchingitem.deliveryOptionsId = deliveryOptionId;
 

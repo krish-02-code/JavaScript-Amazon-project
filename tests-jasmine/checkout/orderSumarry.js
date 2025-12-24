@@ -85,4 +85,6 @@ describe('test suit : renderOrderSummary', () => {
             document.querySelector('.js-payment-sumarry-total').innerText
         ).toEqual('63.50');
     })
+    
+
 })
