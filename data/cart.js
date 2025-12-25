@@ -15,11 +15,10 @@ export function loadFromStorage() {
 
 }
 
-
 function savetostorage() {
     localStorage.setItem('cart', JSON.stringify(cart));
 }
-export function addToCart(productId){
+export function addToCart(productId) {
     let matchingitem;
 
     cart.forEach((cartItem) => {
@@ -70,7 +69,7 @@ export function updateQuantity(productId, productNewQuantity) {
 
 
 export function updateDeliveryOption(productId, deliveryOptionId) {
-    if(deliveryOptionId<0 || deliveryOptionId>3)return;
+    if (deliveryOptionId < 0 || deliveryOptionId > 3) return;
 
     let matchingitem;
     cart.forEach((cartItem) => {
@@ -78,10 +77,24 @@ export function updateDeliveryOption(productId, deliveryOptionId) {
             matchingitem = cartItem;
         }
     });
-    
-    if(!matchingitem)return;
+
+    if (!matchingitem) return;
 
     matchingitem.deliveryOptionsId = deliveryOptionId;
 
     savetostorage();
-} 
+}
+
+
+export function loadCart(fun) {
+    const xhr = new XMLHttpRequest();
+
+    xhr.addEventListener('load', () => {
+        console.log(xhr.response);
+        fun();
+    });
+
+    xhr.open('GET', 'https://supersimplebackend.dev/cart');
+    xhr.send();
+
+}
