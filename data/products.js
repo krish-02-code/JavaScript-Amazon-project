@@ -67,7 +67,7 @@ class Clothing extends Product {
 export let product = [];
 
 
- export function loadProductsFetch() {
+export function loadProductsFetch() {
   const promise = fetch(
     'https://supersimplebackend.dev/products'
   ).then((response) => {
@@ -81,10 +81,11 @@ export let product = [];
     });
 
     console.log('load products');
+  }).catch(() => {
+         console.log('unexpcted error .Please try agian later');
   });
   return promise;
 }
-
 // loadProductsFetch().then(() => {
 //   console.log('next step');
 // });
@@ -103,6 +104,12 @@ export function loadProducts(fun) {
     console.log('load products');
     fun();
   });
+
+
+  xhr.addEventListener('error', (error) => {
+    console.log('unexpcted error .Please try agian later');
+  })
+
 
   xhr.open('GET', 'https://supersimplebackend.dev/products');
   xhr.send();
