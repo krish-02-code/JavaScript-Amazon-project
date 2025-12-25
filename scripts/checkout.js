@@ -6,26 +6,53 @@ import { renderCheckOuHeader } from './checkout/checkoutHeader.js';
 import { loadProducts,loadProductsFetch } from '../data/products.js';
 import { loadCart } from '../data/cart.js';
 
-Promise.all([
-    // new Promise((resolve) => {
-    //     console.log('start promise');
-    //     loadProducts(() => {
-    //         console.log('finished loading')
-    //         resolve('value1');
-    //     });
-    // }),
-    loadProductsFetch(),
-    new Promise((resolve) => {
+
+
+async function loadPage(){
+   
+    await loadProductsFetch();
+
+    const value = await new Promise((resolve) => {
         loadCart(() => {
-            resolve();
+            resolve('value3');
         });
     })
-]).then((values)=>{
-    console.log(values)
+
     renderCheckOuHeader();
     renderOrderSummary();
     renderPaymentSummary();
-});
+    return 'value2';
+}
+
+loadPage();
+
+
+
+
+
+
+
+
+// Promise.all([
+//     // new Promise((resolve) => {
+//     //     console.log('start promise');
+//     //     loadProducts(() => {
+//     //         console.log('finished loading')
+//     //         resolve('value1');
+//     //     });
+//     // }),
+//     loadProductsFetch(),
+//     new Promise((resolve) => {
+//         loadCart(() => {
+//             resolve();
+//         });
+//     })
+// ]).then((values)=>{
+//     console.log(values)
+//     renderCheckOuHeader();
+//     renderOrderSummary();
+//     renderPaymentSummary();
+// });
 
 
 // new Promise((resolve) => {
