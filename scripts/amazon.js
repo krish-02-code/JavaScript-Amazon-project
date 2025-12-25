@@ -34,14 +34,16 @@
 //     price:1899
 // }];
 
-import {cart,addToCart} from '../data/cart.js';
-import { product } from '../data/products.js';
+import { cart, addToCart } from '../data/cart.js';
+import { product, loadProducts } from '../data/products.js';
 import { formatCurrency } from './utils/money.js';
 import { calculateCartQuantity } from './utils/updatecartQuantity.js';
-
 let productHTML = '';
 
-product.forEach((product) => {
+loadProducts(renderProductsGrid);
+
+function renderProductsGrid() {
+  product.forEach((product) => {
     productHTML += ` <div class="product-container">
           <div class="product-image-container">
             <img class="product-image"
@@ -93,37 +95,38 @@ product.forEach((product) => {
           </button>
         </div>`;
 
-});
+  });
 
 
-document.querySelector('.js-products-grid').innerHTML = productHTML
+  document.querySelector('.js-products-grid').innerHTML = productHTML
 
 
-function updateCartQuantity(){
-         let totalQuantity = calculateCartQuantity(cart);
+  function updateCartQuantity() {
+    let totalQuantity = calculateCartQuantity(cart);
 
-        document.querySelector('.js-cart-quantity').innerHTML = totalQuantity;
-}
+    document.querySelector('.js-cart-quantity').innerHTML = totalQuantity;
+  }
 
-let alreadyrunning;
-document.querySelectorAll('.js-add-to-cart-button').forEach((button) => {
+  let alreadyrunning;
+  document.querySelectorAll('.js-add-to-cart-button').forEach((button) => {
     button.addEventListener('click', () => {
-        const productId = button.dataset.productId;
+      const productId = button.dataset.productId;
 
-        addToCart(productId);
-        updateCartQuantity();
-       
-       const adddMessage = document.querySelector(`.js-added-to-cart-${productId}`);
-       
-        adddMessage.classList.add('added-to-cart-visible');
+      addToCart(productId);
+      updateCartQuantity();
 
-        if(alreadyrunning){
-         clearTimeout(alreadyrunning);
-        }
+      const adddMessage = document.querySelector(`.js-added-to-cart-${productId}`);
 
-        alreadyrunning = setTimeout(()=>{
-            adddMessage.classList.remove('added-to-cart-visible')
-        },2000);
-        
+      adddMessage.classList.add('added-to-cart-visible');
+
+      if (alreadyrunning) {
+        clearTimeout(alreadyrunning);
+      }
+
+      alreadyrunning = setTimeout(() => {
+        adddMessage.classList.remove('added-to-cart-visible')
+      }, 2000);
+
     })
-})
+  })
+}
