@@ -64,7 +64,7 @@ async function loadPage() {
               <div class="product-quantity">
                 Quantity: ${productDetails.quantity}
               </div>
-              <button class="buy-again-button button-primary js-buy-again-button-${product.id}" data-buyAgain-id="${product.id}">
+              <button class="buy-again-button button-primary js-buy-again-button"  data-product-id="${product.id}">
                 <img class="buy-again-icon" src="images/icons/buy-again.png">
                 <span class="buy-again-message">Buy it again</span>
               </button>
@@ -82,10 +82,22 @@ async function loadPage() {
     }
 
     document.querySelector('.js-orders-grid').innerHTML = html;
-}
 
-loadPage();
-totalcartQuantity();
+    document.querySelectorAll('.js-buy-again-button').forEach((buy)=>{
+    buy.addEventListener('click',()=>{
+       const id = buy.dataset.productId;
+       addToCart(id);
+       totalcartQuantity();
+
+       buy.innerHTML = 'Added';
+       setTimeout(()=>{
+        buy.innerHTML = `
+         <img class="buy-again-icon" src="images/icons/buy-again.png">
+          <span class="buy-again-message">Buy it again</span>`
+       },1000)
+    });
+});
+}
 
 function totalcartQuantity() {
     let total = 0;
@@ -95,14 +107,5 @@ function totalcartQuantity() {
     document.querySelector('.js-cart-quantity').innerHTML = total;
 }
 
-// "js-buy-again-button-${product.id}" "data-buyAgain-id="${product.id}"
-
-
-document.querySelectorAll('.buy-again-button').forEach((buy)=>{
-    buy.addEventListener('click',()=>{
-       const id = buy.dataset.buyAgainId;
-       console.log(id);
-       addToCart(id);
-       totalcartQuantity();
-    })
-});
+loadPage();
+totalcartQuantity();

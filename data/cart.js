@@ -27,8 +27,8 @@ export function addToCart(productId) {
     });
 
     const productQuantitySelector = document.querySelector(`.js-quantity-selector-${productId}`);
-
-    let quantityQ = 0;
+     
+    let quantityQ = 1;
     if (productQuantitySelector) {
         quantityQ = Number(productQuantitySelector.value);
     }

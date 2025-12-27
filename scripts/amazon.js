@@ -124,7 +124,7 @@ function renderProductsGrid() {
       }
 
       alreadyrunning = setTimeout(() => {
-        adddMessage.classList.remove('added-to-cart-visible')
+        adddMessage.classList.remove('added-to-cart-visible');
       }, 2000);
 
     })
