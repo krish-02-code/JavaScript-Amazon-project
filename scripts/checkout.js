@@ -14,7 +14,7 @@ async function loadPage(){
 
     // await loadProductsFetch();
     // await loadCartFetch();
-   await Promise.all([
+    await Promise.all([
     loadProductsFetch(),
     loadCartFetch()
     ])

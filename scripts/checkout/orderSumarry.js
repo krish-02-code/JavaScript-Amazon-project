@@ -67,8 +67,8 @@ export function renderOrderSummary() {
                         <span class="update-quantity-link link-primary " data-product-update-id="${matchingProduct.id}">
                         Update
                         </span>
-                        <input class="quantity-input">
-                        <span class="save-qauntity-link link-primary"     >Save</span>
+                        <input class="quantity-input js-quantity-input-${matchingProduct.id}">
+                        <span class="save-qauntity-link link-primary " data-save-link="${matchingProduct.id}" >Save</span>
                         <span class="delete-quantity-link link-primary js-delete-link-${matchingProduct.id}" data-product-id="${matchingProduct.id}">
                           Delete
                         </span>
@@ -166,31 +166,34 @@ export function renderOrderSummary() {
 
   document.querySelectorAll('.update-quantity-link').forEach((Update) => {
     Update.addEventListener('click', () => {
-
-      document.querySelector('.cart-item-container').classList.add('is-editing-quantity')
-
+      
       const productId = Update.dataset.productUpdateId;
+      
+      const container = document.querySelector(`.js-cart-items-container-${productId}`);
 
-      console.log(productId);
+      container.classList.add('is-editing-quantity');
+
     })
   });
 
   document.querySelectorAll('.save-qauntity-link').forEach((Save) => {
+     const productId = Save.dataset.saveLink;
+     
+
     Save.addEventListener('click', () => {
-      const cls = document.querySelector('.cart-item-container')
+     const val = Number(document.querySelector(`.js-quantity-input-${productId}`).value);
+      const cls = document.querySelector(`.js-cart-items-container-${productId}`);
       cls.classList.remove('is-editing-quantity');
-      const productId = match.id;
-
-      const val = Number(document.querySelector('.quantity-input').value);
-
-      updateQuantity(productId, val);
-
-      const cartLabel = document.querySelector(`js-quantity-label-${match.id}`);
+         updateQuantity(productId, val);
+      const cartLabel = document.querySelector(`js-quantity-label-${productId}`);
       cart.innerHTML = val;
+    
 
+       renderOrderSummary();
       renderCheckOuHeader();
       renderPaymentSummary();
     })
+ 
   });
 
   document.querySelectorAll('.js-delivery-option').forEach((element) => {
