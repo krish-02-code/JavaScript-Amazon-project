@@ -73,7 +73,6 @@ export function renderPaymentSummary() {
           })
         });
         const order = await response.json(); // to get response its also an promise 
-        console.log(order);
         addOrder(order);
 
       } catch (error) {

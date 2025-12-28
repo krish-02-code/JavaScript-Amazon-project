@@ -166,9 +166,9 @@ export function renderOrderSummary() {
 
   document.querySelectorAll('.update-quantity-link').forEach((Update) => {
     Update.addEventListener('click', () => {
-      
+
       const productId = Update.dataset.productUpdateId;
-      
+
       const container = document.querySelector(`.js-cart-items-container-${productId}`);
 
       container.classList.add('is-editing-quantity');
@@ -177,23 +177,23 @@ export function renderOrderSummary() {
   });
 
   document.querySelectorAll('.save-qauntity-link').forEach((Save) => {
-     const productId = Save.dataset.saveLink;
-     
+    const productId = Save.dataset.saveLink;
+
 
     Save.addEventListener('click', () => {
-     const val = Number(document.querySelector(`.js-quantity-input-${productId}`).value);
+      const val = Number(document.querySelector(`.js-quantity-input-${productId}`).value);
       const cls = document.querySelector(`.js-cart-items-container-${productId}`);
       cls.classList.remove('is-editing-quantity');
-         updateQuantity(productId, val);
+      updateQuantity(productId, val);
       const cartLabel = document.querySelector(`js-quantity-label-${productId}`);
       cart.innerHTML = val;
-    
 
-       renderOrderSummary();
+
+      renderOrderSummary();
       renderCheckOuHeader();
       renderPaymentSummary();
     })
- 
+
   });
 
   document.querySelectorAll('.js-delivery-option').forEach((element) => {
