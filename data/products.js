@@ -7,6 +7,7 @@ class Product {
   name;
   rating;
   priceCents;
+  keywords;
 
   constructor(productDetails) {
     this.id = productDetails.id;
@@ -14,6 +15,7 @@ class Product {
     this.name = productDetails.name;
     this.rating = productDetails.rating;
     this.priceCents = productDetails.priceCents;
+    this.keywords = productDetails.keywords;
   }
   getStarUrl() {
     return `images/ratings/rating-${this.rating.stars * 10}.png`;
@@ -66,7 +68,6 @@ class Clothing extends Product {
 // obj3.method()
 export let product = [];
 
-
 export function loadProductsFetch() {
   const promise = fetch(
     'https://supersimplebackend.dev/products'
@@ -79,7 +80,7 @@ export function loadProductsFetch() {
       }
       return new Product(productDetails);
     });
-
+    console.log(product);
     console.log('load products');
   }).catch(() => {
          console.log('unexpcted error .Please try agian later');
