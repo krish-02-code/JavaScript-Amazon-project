@@ -1,7 +1,8 @@
 import { getOrder } from "../data/orders.js";
 import { getProduct, loadProductsFetch } from "../data/products.js";
 import dayjs from 'https://unpkg.com/supersimpledev@8.5.0/dayjs/esm/index.js';
-
+import { calculateCartQuantity } from "./utils/updatecartQuantity.js";
+import { cart } from "../data/cart.js";
 
 loadPage();
 
@@ -66,4 +67,6 @@ async function loadPage() {
 
     
     document.querySelector('.js-order-tracking').innerHTML = html;
+
+    document.querySelector('.js-cart-quantity').innerHTML = calculateCartQuantity(cart);
 }
