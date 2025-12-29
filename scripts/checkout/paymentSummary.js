@@ -74,7 +74,6 @@ export function renderPaymentSummary() {
         });
         const order = await response.json(); // to get response its also an promise 
         addOrder(order);
-
       } catch (error) {
          console.log('Unexpected error , try again later ');
       }

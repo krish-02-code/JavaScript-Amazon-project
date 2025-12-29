@@ -68,7 +68,7 @@ class Clothing extends Product {
 // obj3.method()
 export let product = [];
 
-export function loadProductsFetch() {
+export function loadProductsFetch(){
   const promise = fetch(
     'https://supersimplebackend.dev/products'
   ).then((response) => {
@@ -83,7 +83,7 @@ export function loadProductsFetch() {
     console.log(product);
     console.log('load products');
   }).catch(() => {
-         console.log('unexpcted error .Please try agian later');
+    console.log('unexpcted error .Please try agian later');
   });
   return promise;
 }

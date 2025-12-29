@@ -19,7 +19,7 @@ const cart = {
     },
     
     savetostorage() {
-        localStorage.setItem('cart-oop', JSON.stringify(localStorageKey));
+        localStorage.setItem(localStorageKey, JSON.stringify(this.cartItems));
     },
 
     addToCart(productId) {
@@ -91,6 +91,7 @@ const cart = {
 };
 return cart;
 }
+
 
 const cart = Cart('cart-oop');
 const businessCart = Cart('cart-business');
