@@ -35,7 +35,14 @@ export function addToCart(productId) {
 
     if (matchingitem) {
         matchingitem.quantity += quantityQ;
-    } else {
+    }else if(!matchingitem && quantityQ>1){
+        cart.push({
+            productId: productId,
+            quantity: quantityQ,
+            deliveryOptionsId: '1'
+        });
+    }
+     else {
         cart.push({
             productId: productId,
             quantity: 1,
