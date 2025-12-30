@@ -77,7 +77,9 @@ export function renderPaymentSummary() {
       } catch (error) {
          console.log('Unexpected error , try again later ');
       }
+
       resetCart();
+      
       window.location.href = 'orders.html';
     });
 }

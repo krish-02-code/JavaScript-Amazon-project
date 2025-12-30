@@ -114,7 +114,7 @@ export async function loadCartFetch(){
     return text;
 }
 
-export function resetCart(){
+export function resetCart() {
     cart=[];
     savetostorage();
 }
